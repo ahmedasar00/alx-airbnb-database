@@ -1,8 +1,5 @@
--- Use the newly created database
 USE airbnb;
 
--- 1. User Table
--- Stores information about all users (guests, hosts, admins).
 CREATE TABLE `User` (
     user_id CHAR(36) PRIMARY KEY DEFAULT(UUID()),
     first_name VARCHAR(50) NOT NULL,
@@ -14,8 +11,6 @@ CREATE TABLE `User` (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- 2. Property Table
--- Stores information about the listings.
 CREATE TABLE Property (
     property_id CHAR(36) PRIMARY KEY DEFAULT(UUID()),
     host_id CHAR(36) NOT NULL,
@@ -28,8 +23,6 @@ CREATE TABLE Property (
     FOREIGN KEY (host_id) REFERENCES `User` (user_id) ON DELETE CASCADE
 );
 
--- 3. Review Table
--- Stores reviews left by users for properties.
 CREATE TABLE Review (
     review_id CHAR(36) PRIMARY KEY DEFAULT(UUID()),
     property_id CHAR(36) NOT NULL,
@@ -41,8 +34,6 @@ CREATE TABLE Review (
     FOREIGN KEY (user_id) REFERENCES `User` (user_id) ON DELETE CASCADE
 );
 
--- 4. Booking Table
--- Stores booking information made by users.
 CREATE TABLE Booking (
     booking_id CHAR(36) PRIMARY KEY DEFAULT(UUID()),
     property_id CHAR(36) NOT NULL,
@@ -60,8 +51,6 @@ CREATE TABLE Booking (
     FOREIGN KEY (user_id) REFERENCES `User` (user_id) ON DELETE CASCADE
 );
 
--- 5. Payment Table
--- Stores payment details for each booking.
 CREATE TABLE Payment (
     payment_id CHAR(36) PRIMARY KEY DEFAULT(UUID()),
     booking_id CHAR(36) NOT NULL,
@@ -77,14 +66,12 @@ CREATE TABLE Payment (
     FOREIGN KEY (recipient_id) REFERENCES `User` (user_id) ON DELETE RESTRICT
 );
 
--- 6. Message Table
--- Stores messages exchanged between users.
 CREATE TABLE Message (
     message_id CHAR(36) PRIMARY KEY DEFAULT(UUID()),
     sender_id CHAR(36) NOT NULL,
     recipient_id CHAR(36) NOT NULL,
     message_body TEXT NOT NULL,
     sent_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (sender_id) REFERENCES `User` (user_id) ON DELETE CASCADE,
-    FOREIGN KEY (recipient_id) REFERENCES `User` (user_id) ON DELETE CASCADE
+    FOREIGN KEY (recipient_id) REFERENCES `User` (user_id) ON DELETE CASCADE,
+    FOREIGN KEY (sender_id) REFERENCES `User` (property_id) ON DELETE CASCADE,
 );
