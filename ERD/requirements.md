@@ -10,7 +10,7 @@ The following ERD illustrates the database structure, including all entities, th
 
 _To complete this section, place your ERD image file (e.g., `airbnb_erd.png`) inside the `/ERD` directory and the image will appear here._
 
-## ![alt text](<Pasted image.png>)
+![alt text](image.png)
 
 ## Schema Breakdown
 
